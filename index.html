@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You're Awesome!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0056b3, #1d2671, #0056b3);
+      background-size: 300% 300%;
+      animation: gradientShift 12s ease infinite;
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+      color: #fff;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 60px 80px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      margin: 0;
+      background: linear-gradient(90deg, #ffd700, #ffffff, #ffd700);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow 3s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
+      to { text-shadow: 0 0 30px rgba(255, 215, 0, 0.7); }
+    }
+
+    p {
+      margin-top: 15px;
+      font-size: 1.2rem;
+      color: #f1f1f1;
+    }
+
+    /* Floating multilingual words */
+    .word {
+      position: absolute;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.8);
+      animation: floatUp linear infinite;
+      white-space: nowrap;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: gold;
+      opacity: 0.9;
+      animation: fall linear forwards;
+      transform: rotate(0deg);
+      z-index: 0;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>You're Awesome!</h1>
+    <p>From all of us at Day Translations 🌍</p>
+  </div>
+
+  <!-- Floating multilingual words -->
+  <script>
+    const words = [
+      "Amazing!", "¡Genial!", "Fantástico!", "Incredible!",
+      "Bravo!", "素晴らしい!", "Parabéns!", "Wunderbar!",
+      "Increíble!", "Inspiração!", "Formidable!", "精彩!"
+    ];
+    const wordColors = ["#ffd700", "#ffffff", "#cce0ff"];
+
+    function createWord() {
+      const word = document.createElement("div");
+      word.className = "word";
+      word.textContent = words[Math.floor(Math.random() * words.length)];
+      word.style.left = Math.random() * 100 + "vw";
+      word.style.animationDuration = 6 + Math.random() * 5 + "s";
+      word.style.fontSize = (1 + Math.random() * 1.5) + "rem";
+      word.style.color = wordColors[Math.floor(Math.random() * wordColors.length)];
+      document.body.appendChild(word);
+      setTimeout(() => word.remove(), 12000);
+    }
+    setInterval(createWord, 1200);
+
+    /* Confetti burst */
+    const confettiColors = ["#ffd700", "#0056b3", "#ffffff"];
+    function createConfetti() {
+      const confetti = document.createElement("div");
+      confetti.className = "confetti";
+      confetti.style.backgroundColor = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+      confetti.style.left = Math.random() * 100 + "vw";
+      confetti.style.top = "-10px";
+      confetti.style.animationDuration = (3 + Math.random() * 2) + "s";
+      document.body.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 5000);
+    }
+    setInterval(() => {
+      for (let i = 0; i < 8; i++) createConfetti();
+    }, 1000);
+  </script>
+</body>
+</html>
